@@ -2,3 +2,8 @@ porcupinedirectory.com {
 	encode gzip
 	reverse_proxy app:3000
 }
+
+doodlecatstudio.com, www.doodlecatstudio.com {
+	encode gzip
+	reverse_proxy doodlecat-holding:8080
+}

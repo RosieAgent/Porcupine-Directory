@@ -67,6 +67,9 @@ services:
       DONATION_LIGHTNING_MEMO: ${DONATION_LIGHTNING_MEMO:-}
 
   caddy:
+    networks:
+      - default
+      - doodlecat-edge
     image: caddy:2-alpine
     restart: unless-stopped
     depends_on:
@@ -85,3 +88,8 @@ services:
 volumes:
   porcupine-caddy-data:
   porcupine-caddy-config:
+
+networks:
+  doodlecat-edge:
+    external: true
+    name: doodlecat-edge
